@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Flux-Frontiers/tscode_kg/main/assets/tscodekg_banner.png" alt="TSCodeKG" width="720"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Flux-Frontiers/tscode_kg/main/assets/tscodekg_banner.png">
+    <img src="https://raw.githubusercontent.com/Flux-Frontiers/tscode_kg/main/assets/tscodekg_banner_paper.png" alt="TSCodeKG" width="720"/>
+  </picture>
 </p>
 
 # TypeScriptKG
