@@ -1,40 +1,32 @@
-# Release Notes -- v0.8.2
+# Release Notes -- v0.9.0
 
-> Released: 2026-11-14
+> Released: 2026-12-10
 
-TSCodeKG 0.8.2 fixes how calls are counted. A CALLS edge always pointed at a
-function in the calling file, so anything used only from another module, and
-every React component used only as JSX, had no callers and was reported as
-an orphan. On a 93-module React app, orphaned declarations fall from 294 to
-54.
+TSCodeKG 0.9.0 lets a caller hand `TypeScriptKG` the embedder it already
+holds. kg-rag serves many KGs from one process; with this release it can pass
+its one embedder to TSCodeKG instead of letting each store load its own copy
+of the model.
 
 ## What changed
 
-**Calls across files are resolved.** A call to a name bound by a relative
-import (named, aliased or default) now points at the function in the file
-that defines it.
+**`TypeScriptKG` takes `embedder=`.** The new keyword-only argument accepts
+any `kg_utils.embedder.Embedder`. When it is given, queries and builds use it
+and no model loads. When it is left out, nothing changes: the default model
+loads on first use, as before.
 
-**JSX elements count as calls.** `<Badge />` is a CALLS edge to `Badge`.
-Lowercase intrinsic tags such as `<div>` are not.
+**A logo.** An Art Techno mark, the arrow function `=>` drawn as traces, with
+a banner at the top of the README in a dark version and a paper version for
+GitHub's light mode.
 
-**Extensionless imports find `.tsx` and `index` files.** `./Card` resolved
-to `Card.ts` even when only `Card.tsx` exists, leaving the IMPORTS edge
-pointing at nothing.
-
-**The analysis report states the configured scope.** `tscodekg analyze`
-printed "Included directories: all" regardless of `[tool.tscodekg]`. It now
-reads `include` and `exclude` from pyproject.toml.
-
-## Known limits
-
-Calls at module top level (outside any function), such as
-`root.render(<App />)`, and components passed as values, such as
-`{ flame: FlameOfKnowledge }`, still produce no CALLS edge.
+**Dependencies.** Requires kgmodule-utils 0.35.0, whose `KGModule` takes the
+embedder. The lock returns to sentence-transformers 5.7.0, since
+kgmodule-utils 0.35.0 caps it below 6, and moves filelock to 4.4.2. A new test
+fails if the lock would install two versions of one package on any platform.
 
 ## Upgrading
 
-`pip install -U tscode-kg`, then rebuild with `tscodekg build` so existing
-graphs pick up the new edges. No command or tool changes.
+Nothing to do. Existing calls, the CLI and the MCP server work unchanged, and
+no rebuild is needed.
 
 ---
 
