@@ -139,6 +139,17 @@ pack = kg.pack("error handling", k=8, hop=1)
 pack.save("context.md")
 ```
 
+To serve several KGs from one loaded model, pass `embedder=`:
+
+```python
+from kg_utils.embedder import get_embedder
+from tscode_kg import TypeScriptKG
+
+kg = TypeScriptKG(repo_root="/path/to/ts-repo", embedder=get_embedder())
+```
+
+Without `embedder=`, `TypeScriptKG` loads the default model on first use.
+
 ## Architecture
 
 TypeScriptKG is a domain implementation of the `KGModule` base class from `kgmodule-utils`.

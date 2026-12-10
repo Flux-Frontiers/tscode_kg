@@ -76,6 +76,10 @@ print(json.dumps(kg.stats(), indent=2))
 "
 ```
 
+`TypeScriptKG(..., embedder=get_embedder())` uses an embedder that is already
+loaded (`from kg_utils.embedder import get_embedder`), so several KGs share one
+model.
+
 Expected output shape:
 
 ```json

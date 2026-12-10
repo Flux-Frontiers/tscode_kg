@@ -9,11 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`TypeScriptKG` takes `embedder=`.** A caller that serves several KGs, such
+  as kg-rag, passes the embedder it already holds, and `TypeScriptKG` loads no
+  model of its own. Without it, nothing changes: the default model loads on
+  first use.
 - **An Art Techno logo.** The arrow function, `=>`, drawn as traces: two gold
   bars run into a copper chevron that ends in a die, with the tagline
   TYPESCRIPT AS A GRAPH. `scripts/build_logo.py` draws the mark, a 64 px icon
   and a banner as SVG under `assets/` and writes the PNGs. The README shows
   the banner at the top, by absolute raw URL so PyPI shows it too.
+- **A paper banner for GitHub's light mode.** The README shows the dark
+  banner in dark mode and a paper one in light mode.
+
+### Changed
+
+- **Requires kgmodule-utils 0.35.0**, whose `KGModule` takes `embedder=`.
+- **A lock test.** It fails if the lock would install two versions of one
+  package on Linux, macOS or Windows.
+- **The skill's paths work from a global install.**
+- **The lock is back on sentence-transformers 5.7.0.** It had resolved 6.0.1;
+  kgmodule-utils 0.35.0 caps it below 6. filelock moves to 4.4.2, which
+  closes its open security advisories.
 
 ## [0.8.2] - 2026-11-14
 
