@@ -14,6 +14,7 @@ from __future__ import annotations
 from pathlib import Path
 
 try:
+    from kg_utils.embedder import Embedder
     from kg_utils.extractor import KGExtractor
     from kg_utils.pipeline import KGModule
     from kg_utils.semantic import DEFAULT_MODEL
@@ -74,6 +75,8 @@ class TypeScriptKG(KGModule):
     :param vectors_path: sqlite-vec store path (defaults to ``<repo_root>/.tscodekg/vectors.sqlite``).
     :param model: Sentence-transformer model name.
     :param table: sqlite-vec table name.
+    :param embedder: An embedder to use in place of loading ``model``; a
+        caller that serves many KGs passes the one it already holds.
     """
 
     _default_dir = ".tscodekg"
@@ -86,6 +89,7 @@ class TypeScriptKG(KGModule):
         *,
         model: str = DEFAULT_MODEL,
         table: str = "tscodekg_nodes",
+        embedder: Embedder | None = None,
     ) -> None:
         super().__init__(
             repo_root,
@@ -93,6 +97,7 @@ class TypeScriptKG(KGModule):
             model=model,
             table=table,
             vector_backend="sqlite-vec",
+            embedder=embedder,
         )
         if vectors_path is not None:
             self.vectors_path = Path(vectors_path)
