@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-19
+
 ### Added
 
 - `tscodekg` Claude Code plugin in `plugin/`: `.claude-plugin/plugin.json`,
@@ -26,6 +28,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `tscodekg` and `tscodekg-thorough-analysis` Claude Code skills moved
   to `plugin/skills/`. `.claude/skills/<name>` is now a symlink to each, and
   the `sync-mcp-docs` skill edits and stages the files there.
+- The lock is refreshed, which brings ty 1.5.0. ty 1.x renamed rules, so
+  the `# ty: ignore` comments in `viz3d.py` and the `[tool.ty.rules]` key
+  in `pyproject.toml` use the new names (`missing-attribute`,
+  `incompatible-method-override`, `import-not-found`), and the two
+  `closeEvent` overrides also ignore the new
+  `lost-keyword-for-regular-parameter` rule.
 
 ### Fixed
 

@@ -1,32 +1,44 @@
-# Release Notes -- v0.9.0
+# Release Notes -- v0.10.0
 
-> Released: 2026-12-10
+> Released: 2026-12-19
 
-TSCodeKG 0.9.0 lets a caller hand `TypeScriptKG` the embedder it already
-holds. kg-rag serves many KGs from one process; with this release it can pass
-its one embedder to TSCodeKG instead of letting each store load its own copy
-of the model.
+TSCodeKG 0.10.0 ships a Claude Code plugin. Install `tscodekg` once as a
+global tool, add the Flux-Frontiers marketplace, and Claude Code starts the
+MCP server for every project without a hand-written `.mcp.json` entry.
 
 ## What changed
 
-**`TypeScriptKG` takes `embedder=`.** The new keyword-only argument accepts
-any `kg_utils.embedder.Embedder`. When it is given, queries and builds use it
-and no model loads. When it is left out, nothing changes: the default model
-loads on first use, as before.
+**The `tscodekg` plugin.** The `plugin/` folder holds the plugin manifest,
+its `.mcp.json`, a `bin/tscodekg-mcp` wrapper and the skills. The wrapper
+runs the globally installed `tscodekg` and refuses a project virtualenv's
+copy, so a stale per-repo install cannot shadow the tool. Every generated
+file comes from `tscodekg mcp --write-plugin plugin`, and
+`tests/test_plugin.py` fails when the committed files differ from what the
+server generates. Install it with `/plugin marketplace add
+Flux-Frontiers/KGRAG` and `/plugin install tscodekg@flux-frontiers`.
 
-**A logo.** An Art Techno mark, the arrow function `=>` drawn as traces, with
-a banner at the top of the README in a dark version and a paper version for
-GitHub's light mode.
+**A global install.** The README quick-start and `docs/INSTALLATION.md` now
+install the command with `uv tool install tscode-kg`, the copy the plugin
+runs. `pip install tscode-kg` remains the path for using TypeScriptKG as a
+library. The `tscodekg` skill gives the same instructions and says that the
+plugin already configures the server.
 
-**Dependencies.** Requires kgmodule-utils 0.35.0, whose `KGModule` takes the
-embedder. The lock returns to sentence-transformers 5.7.0, since
-kgmodule-utils 0.35.0 caps it below 6, and moves filelock to 4.4.2. A new test
-fails if the lock would install two versions of one package on any platform.
+**Skills moved.** The `tscodekg` and `tscodekg-thorough-analysis` skills
+live in `plugin/skills/`, and `.claude/skills/` links to them.
+
+**Fixes and dependencies.** The error raised when `kg_utils` is missing no
+longer names a `tscode-kg[kg]` extra that does not exist. The package
+requires kgmodule-utils 0.37.0, which provides `--write-plugin`. The lock is
+refreshed; it brings ty 1.5.0, whose renamed rules are reflected in the
+type-check ignore comments.
 
 ## Upgrading
 
-Nothing to do. Existing calls, the CLI and the MCP server work unchanged, and
-no rebuild is needed.
+Nothing to do for library users: the API, the CLI and the index format are
+unchanged, and no rebuild is needed. To use the plugin, run
+`uv tool install tscode-kg` (or `uv tool upgrade tscode-kg`), then install
+the plugin from the marketplace and remove any `tscodekg` entry from the
+project's `.mcp.json`, or Claude Code starts the server twice.
 
 ---
 
