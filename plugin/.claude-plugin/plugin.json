@@ -1,0 +1,20 @@
+{
+  "name": "tscodekg",
+  "version": "0.9.0",
+  "description": "Knowledge graph for TypeScript/JavaScript codebases \u2014 AST extraction, hybrid semantic+structural search",
+  "author": {
+    "name": "Eric G. Suchanek, PhD"
+  },
+  "homepage": "https://github.com/Flux-Frontiers/tscode_kg",
+  "repository": "https://github.com/Flux-Frontiers/tscode_kg",
+  "license": "Elastic-2.0",
+  "keywords": [
+    "knowledge-graph",
+    "typescript",
+    "javascript",
+    "ast",
+    "sqlite-vec",
+    "sqlite",
+    "semantic-search"
+  ]
+}

@@ -575,7 +575,7 @@ Higher `hop` values expand the result set geometrically. Use `max_nodes` in `pac
 | Node IDs in results don't resolve with `get_node` | Graph rebuilt since last query | `tscodekg build`; restart the MCP server |
 | Snippets show wrong line numbers | Source files changed since build | `tscodekg build` |
 | MCP server not appearing in agent | Wrong/relative paths in MCP config, or agent not restarted | See [INSTALLATION.md § MCP Server Setup](INSTALLATION.md#mcp-server-setup) — all paths must be absolute |
-| `tscodekg` command not found | Package not installed or venv not active | `pip install tscode-kg`, or use the absolute venv path |
+| `tscodekg` command not found | Package not installed or venv not active | `uv tool install tscode-kg`, or use the absolute venv path |
 | Session refused with `tscodekg: no graph at ...` | Graph never built for this repo, or `--repo`/`--db` point elsewhere | `tscodekg build --repo .` first, or fix the paths |
 
 For installation, build, and per-agent config issues see [INSTALLATION.md](INSTALLATION.md).

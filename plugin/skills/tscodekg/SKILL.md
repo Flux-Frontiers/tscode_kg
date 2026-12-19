@@ -1,6 +1,6 @@
 ---
 name: tscodekg
-description: Expert knowledge for installing, configuring, and using the TypeScriptKG MCP server — a hybrid semantic + structural knowledge graph for TypeScript/JavaScript codebases. Use this skill when the user asks about: setting up TypeScriptKG in a project, installing tscode-kg with pip or Poetry (pip install tscode-kg), building the SQLite graph or sqlite-vec vector index, configuring .mcp.json for Claude Code or Kilo Code, configuring .vscode/mcp.json for GitHub Copilot, configuring claude_desktop_config.json for Claude Desktop, using the tscodekg CLI (tscodekg init, tscodekg build, tscodekg query, tscodekg pack, tscodekg analyze, tscodekg centrality, tscodekg bridges, tscodekg framework-nodes, tscodekg explain, tscodekg snapshot, tscodekg install-hooks, tscodekg download-model, tscodekg mcp), using the stats / query / pack / get_node / neighbors / callers / list_nodes / find_node / centrality / bridge_centrality / framework_nodes / find_definition_at / analyze_repo / explain / rank_nodes / query_ranked / explain_rank / snapshot_list / snapshot_show / snapshot_diff MCP tools, or troubleshooting TypeScriptKG errors.
+description: Expert knowledge for installing, configuring, and using the TypeScriptKG MCP server — a hybrid semantic + structural knowledge graph for TypeScript/JavaScript codebases. Use this skill when the user asks about: setting up TypeScriptKG in a project, installing tscode-kg as a global tool (uv tool install tscode-kg), building the SQLite graph or sqlite-vec vector index, configuring .mcp.json for Claude Code or Kilo Code, configuring .vscode/mcp.json for GitHub Copilot, configuring claude_desktop_config.json for Claude Desktop, using the tscodekg CLI (tscodekg init, tscodekg build, tscodekg query, tscodekg pack, tscodekg analyze, tscodekg centrality, tscodekg bridges, tscodekg framework-nodes, tscodekg explain, tscodekg snapshot, tscodekg install-hooks, tscodekg download-model, tscodekg mcp), using the stats / query / pack / get_node / neighbors / callers / list_nodes / find_node / centrality / bridge_centrality / framework_nodes / find_definition_at / analyze_repo / explain / rank_nodes / query_ranked / explain_rank / snapshot_list / snapshot_show / snapshot_diff MCP tools, or troubleshooting TypeScriptKG errors.
 ---
 
 # TypeScriptKG Skill
@@ -14,7 +14,11 @@ TypeScriptKG (package `tscode-kg`, import `tscode_kg`) indexes TypeScript/JavaSc
 ## Installation
 
 ```bash
-# pip — full KG stack (graph store + sqlite-vec index + hybrid query + MCP server)
+# The tscodekg command, installed once and run from any directory:
+# full KG stack (graph store + sqlite-vec index + hybrid query + MCP server)
+uv tool install tscode-kg
+
+# Library use only (import tscode_kg in your own project)
 pip install tscode-kg
 
 # Poetry
@@ -24,7 +28,7 @@ poetry add tscode-kg
 poetry add "tscode-kg @ git+https://github.com/Flux-Frontiers/tscode_kg.git"
 ```
 
-The base package carries the whole stack — `kgmodule-utils[semantic,sqlite-vec]`, `mcp`, and `networkx` — so build/query/analyze/MCP all work from a plain install. Optional extras cover cross-KG (`kgdeps`) and the visualizers (`viz`, `viz3d`).
+The base package carries the whole stack — `kgmodule-utils[semantic,sqlite-vec]`, `mcp`, and `networkx` — so build/query/analyze/MCP all work from a plain install. Optional extras cover the visualizers (`viz`, `viz3d`).
 
 ## One-Command Setup
 
@@ -38,7 +42,7 @@ Flags: `--model` (embedding model), `--skip-hooks`, `--skip-snapshot`, `--force`
 
 ## Build the Knowledge Graph
 
-TypeScriptKG has a **single build command** — there is no `build-sqlite` / `build-index` split:
+`tscodekg build` builds the graph and the vector index in one command; `build-sqlite` and `build-index` run a single stage each:
 
 ```bash
 # Graph + vector index in one step
@@ -103,7 +107,7 @@ Each command is available as `tscodekg <subcommand>` **or** a dedicated `tscodek
 | `snapshot prune` | Remove stale snapshots (`--dry-run`) |
 | `install-hooks` / `tscodekg-install-hooks` | Install pre-commit git hook for automatic snapshots |
 | `download-model` / `tscodekg-download-model` | Pre-download embedding model for offline use |
-| `mcp` / `tscodekg-mcp` | Start MCP server (`--repo`, `--db`, `--vectors`, `--model`, `--transport` stdio/streamable-http, `--host`, `--port`, `--manifest`) |
+| `mcp` / `tscodekg-mcp` | Start MCP server (`--repo`, `--db`, `--vectors`, `--model`, `--transport` stdio/streamable-http, `--host`, `--port`, `--manifest`, `--write-plugin`) |
 
 For detailed options: `tscodekg <command> --help`.
 
@@ -138,6 +142,8 @@ tscodekg download-model
 Subsequent builds and queries use the cached local copy without network access.
 
 ## Configure Claude Code / Kilo Code (.mcp.json)
+
+With the `tscodekg` Claude Code plugin installed, the server is already configured. Do not add a `.mcp.json` entry as well, or Claude Code starts the server twice. The entry below is for Kilo Code, and for Claude Code without the plugin.
 
 Both read per-repo config from `.mcp.json` in the project root:
 
@@ -217,7 +223,7 @@ The first five are the fleet's canonical tools, named the same on every KG serve
 | `neighbors(node_id, rels, direction, limit)` | A node's one-hop edges and the nodes at their far ends |
 | `list_nodes(module_path, kind)` | List nodes filtered by module path prefix and/or kind |
 | `find_node(name, kind)` | Find nodes by plain name or qualname substring |
-| `find_definition_at(path, line)` | Resolve the definition enclosing a file:line position — IDE-style "go to definition" |
+| `find_definition_at(file, line)` | Resolve the definition enclosing a file:line position — IDE-style "go to definition" |
 | `callers(node_id, rel, paths)` | Fan-in lookup, resolving cross-module `sym:` stubs with import-aware filtering for ambiguous names |
 | `explain(node_id)` | Natural-language explanation of a node: role, JSDoc, callers, callees |
 | `centrality(top, kinds, group_by)` | SIR PageRank — rank nodes or modules by structural importance; use before refactoring |
@@ -252,7 +258,7 @@ Structure-aware ranking that blends PageRank with semantic search.
 | Narrow, precise lookup | `k=4, hop=0` |
 | Standard exploration | `k=8, hop=1` (default) |
 | Broad context sweep | `k=12, hop=2` |
-| Deep dependency trace | `k=8, hop=2, rels="CALLS,IMPORTS"` |
+| Deep dependency trace | `k=8, hop=2, rels=["CALLS", "IMPORTS"]` |
 
 ### Choosing `rels`
 
@@ -314,13 +320,13 @@ If you want snapshot history in git, un-ignore `.tscodekg/snapshots/` — the pr
 
 | Error | Fix |
 |---|---|
-| `ModuleNotFoundError: No module named 'mcp'` | Install the extra: `pip install tscode-kg` |
+| `ModuleNotFoundError: No module named 'mcp'` | Reinstall the tool: `uv tool install --force tscode-kg` |
 | Session refused: `tscodekg: no graph at ...` | Run `tscodekg build --repo .` first, or point `--repo`/`--db` at the built graph |
-| MCP server not appearing | Use absolute paths in `.mcp.json`; restart Claude Code |
+| MCP server not appearing | With the plugin, check that `tscodekg` is installed as a global tool. Without it, use absolute paths in `.mcp.json`. Restart Claude Code |
 | Empty query results | Rebuild the index: `tscodekg build --repo . --index-only` |
 | Pre-commit hook slow / unwanted for one commit | `TSCODEKG_SKIP_SNAPSHOT=1 git commit ...` |
 | Wrong files indexed | Set `[tool.tscodekg] include` / `exclude` in `pyproject.toml`, then `tscodekg build` (not `update`) |
 
 ## Full Reference
 
-See `references/installation.md` for complete CLI flags, MCP config templates, gitignore recommendations, and the troubleshooting table. See `references/CHEATSHEET.md` for a query cookbook covering all MCP tools.
+See `references/tools.md` for every MCP tool and its parameters, generated from the server. See `references/installation.md` for complete CLI flags, MCP config templates, gitignore recommendations, and the troubleshooting table. See `references/CHEATSHEET.md` for a query cookbook covering all MCP tools.

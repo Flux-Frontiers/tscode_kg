@@ -55,13 +55,13 @@ If a tool's own docstring is wrong, fix the docstring in `mcp_server.py` first; 
 - **Tool tables and per-tool sections** -- every tool appears with its current parameters and defaults; add, update or remove rows and sections in place.
 - **Tool count** -- the "twenty tools" style counts and the Summary table.
 
-### 1c. `skills/tscodekg/SKILL.md`
+### 1c. `plugin/skills/tscodekg/SKILL.md`
 
 - **Frontmatter `description:` field** -- the `using the stats / ... MCP tools` slash-separated list must name every tool.
 - **"## MCP Tools" and "## CodeRank Tools" tables** -- every tool appears with correct signature; add/update/remove rows in place.
 - **"### Typical session workflow"** -- update numbered steps if the recommended sequence changes.
 
-### 1d. `skills/tscodekg/references/CHEATSHEET.md`
+### 1d. `plugin/skills/tscodekg/references/CHEATSHEET.md`
 
 - **"Tools at a Glance" tables** -- add/remove rows to match the inventory.
 - **Per-tool sections** -- a section (or shared section) must exist for every tool; use the existing compact, examples-first style.
@@ -92,7 +92,8 @@ If inconsistencies are found, fix them before proceeding.
 1. Stage all modified files, for example:
    ```bash
    git add README.md docs/MCP.md docs/CHEATSHEET.md CLAUDE.md AGENTS.md \
-           skills/tscodekg/SKILL.md skills/tscodekg/references/CHEATSHEET.md
+           plugin/skills/tscodekg/SKILL.md \
+           plugin/skills/tscodekg/references/CHEATSHEET.md
    ```
    Add `src/tscode_kg/mcp_server.py` if a docstring changed.
 
@@ -105,7 +106,7 @@ If inconsistencies are found, fix them before proceeding.
    Files updated:
    - README.md: ...
    - docs/MCP.md: ...
-   - skills/tscodekg/SKILL.md: ...
+   - plugin/skills/tscodekg/SKILL.md: ...
    ```
 
 Do **not** run `git commit` -- the user commits with `git commit -F commit.txt`.
@@ -120,7 +121,7 @@ After all steps, print a summary:
 Source of truth: N tools from tscodekg mcp --manifest
 README.md                 -- updated (MCP tools section)
 docs/MCP.md, CHEATSHEET   -- updated (N tools)
-skills/tscodekg/SKILL.md  -- updated (frontmatter + tool tables)
+plugin/skills/tscodekg/SKILL.md -- updated (frontmatter + tool tables)
 references/CHEATSHEET.md  -- updated (N tools)
 CLAUDE.md, AGENTS.md      -- updated
 
