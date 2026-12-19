@@ -64,3 +64,6 @@ dist/
 # user context rather than anything this repo should publish. Every other
 # fleet repo carries this rule -- see kgrag_priv/docs/SNAPSHOT_STRATEGY.md.
 **/.agentkg/
+
+# The plugin's MCP config is generated and portable; track it.
+!/plugin/.mcp.json
