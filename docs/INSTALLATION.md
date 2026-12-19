@@ -12,7 +12,26 @@ TypeScriptKG is a Python tool: it indexes TypeScript/JavaScript repositories (`.
 
 ---
 
+## Quick install
+
+```bash
+uv tool install tscode-kg            # or: pipx install tscode-kg
+```
+
+That is the recommended path for most users: `tscodekg` is a command you run
+against a repository, so install it once, globally. The Claude Code plugin
+runs this copy. The install includes tree-sitter extraction, the SQLite
+graph, the sqlite-vec index, hybrid query and the MCP server. After a new
+release, upgrade with `uv tool upgrade tscode-kg`.
+
+The [extras](#extras) install the same way, for example
+`uv tool install 'tscode-kg[viz]'`.
+
+---
+
 ## Install via pip
+
+Use pip to import TypeScriptKG as a library in your own project:
 
 ```bash
 # Everything: tree-sitter extraction, SQLite graph, sqlite-vec index,
@@ -213,6 +232,37 @@ When no `include` is configured, all directories are indexed (excluding `.git`, 
 
 ## MCP Server Setup
 
+### Claude Code plugin
+
+In Claude Code, the `tscodekg` plugin replaces the `.mcp.json` entry below.
+It starts the server for the open project and adds the `tscodekg` and
+`tscodekg-thorough-analysis` skills.
+
+1. Install the tool globally. The plugin runs it and never installs Python:
+
+   ```bash
+   uv tool install tscode-kg
+   ```
+
+2. Add the fleet marketplace and install the plugin:
+
+   ```
+   /plugin marketplace add Flux-Frontiers/KGRAG
+   /plugin install tscodekg@flux-frontiers
+   ```
+
+3. In `/plugin`, turn on auto-update for the `flux-frontiers` marketplace.
+
+Under the plugin, tools are named `mcp__plugin_tscodekg_tscodekg__<tool>`
+and the skills `tscodekg:tscodekg` and `tscodekg:tscodekg-thorough-analysis`.
+Remove any `tscodekg` entry from the project's `.mcp.json`, or Claude Code
+starts the server twice. The server starts only in a folder with a built
+graph (`tscodekg build`).
+
+To regenerate the plugin's files after changing a tool, run
+`tscodekg mcp --write-plugin plugin` from the repo root;
+`tests/test_plugin.py` fails until you do.
+
 ### Claude Code / Kilo Code — `.mcp.json`
 
 ```json
@@ -296,6 +346,7 @@ Use **absolute paths** — Claude Desktop does not inherit your shell's working 
 | `--host` | `127.0.0.1` | streamable-http bind address |
 | `--port` | `8765` | streamable-http port |
 | `--manifest` | off | Print the tool list as JSON and exit, without opening the graph |
+| `--write-plugin DIR` | off | Write the Claude Code plugin's generated files to `DIR` and exit |
 
 A repository with no graph is refused at session start (`tscodekg: no graph at ...`) instead of being served empty.
 

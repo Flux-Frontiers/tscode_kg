@@ -3,9 +3,10 @@ cli/cmd_mcp.py -- ``tscodekg mcp``, the fleet's standard MCP command, from :mod:
 
     tscodekg mcp [--repo DIR] [--db FILE] [--vectors FILE] [--model NAME]
                  [--transport stdio|streamable-http] [--host H] [--port N]
-                 [--manifest]
+                 [--manifest] [--write-plugin DIR]
 
-``cli/main.py`` registers it with ``add_mcp_command(cli, build_mcp_server)``.
+``cli/main.py`` registers it with
+``add_mcp_command(cli, build_mcp_server, package="tscode-kg")``.
 Registering it imports neither ``mcp`` nor the server module, so every other
 ``tscodekg`` command starts as fast as before.
 """

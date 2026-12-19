@@ -112,7 +112,7 @@ For detailed options: `tscodekg <command> --help`
 
 ## Skills
 
-Repo-local Codex skills live in `skills/` (this repo does not commit `.Codex/`):
+The `tscodekg` and `tscodekg-thorough-analysis` skills live in `plugin/skills/`, with a symlink to each at `.claude/skills/<name>`. The other repo-local skills live in `skills/`:
 
 | Skill | Purpose |
 |-------|---------|

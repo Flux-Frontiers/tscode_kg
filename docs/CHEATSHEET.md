@@ -3,6 +3,12 @@
 A practical reference for the twenty MCP tools, with examples for TypeScript/JavaScript codebases.
 All queries below work against a built TypeScriptKG knowledge graph.
 
+With the Claude Code plugin, each tool is named
+`mcp__plugin_tscodekg_tscodekg__<tool>`, for example
+`mcp__plugin_tscodekg_tscodekg__query`. Every tool and its parameters are
+listed in `plugin/skills/tscodekg/references/tools.md`, which is generated
+from the server.
+
 ---
 
 ## The Twenty Tools at a Glance

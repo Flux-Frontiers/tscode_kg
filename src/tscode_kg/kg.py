@@ -23,7 +23,7 @@ try:
 except ImportError as _e:
     raise ImportError(
         "TypeScriptKG requires kgmodule-utils[semantic] for its graph infrastructure.\n"
-        "Install with:  pip install 'tscode-kg[kg]'\n"
+        "It is a core dependency of tscode-kg; reinstall tscode-kg to restore it.\n"
         f"Original error: {_e}"
     ) from _e
 

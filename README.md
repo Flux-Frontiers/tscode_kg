@@ -54,7 +54,7 @@ TypeScriptKG builds a queryable knowledge graph from TypeScript/JavaScript sourc
 ## Quick start
 
 ```bash
-pip install tscode-kg
+uv tool install tscode-kg         # the tscodekg command, from any directory
 
 # First-time setup (downloads model, builds graph, installs hooks, snapshots)
 tscodekg init --repo /path/to/ts-repo
@@ -91,6 +91,10 @@ tscodekg install-hooks --repo /path/to/ts-repo
 tscodekg mcp --repo /path/to/ts-repo
 ```
 
+`tscodekg` is a tool, installed once and run against any repository; the
+Claude Code plugin runs that copy. To import TypeScriptKG as a library
+instead, `pip install tscode-kg`.
+
 Each subcommand is also available as a dedicated script alias — `tscodekg-init`,
 `tscodekg-build`, `tscodekg-query`, `tscodekg-pack`, `tscodekg-analyze`,
 `tscodekg-centrality`, `tscodekg-viz`, `tscodekg-viz3d`, `tscodekg-viz-timeline`,
@@ -108,8 +112,22 @@ The other fifteen are TypeScriptKG's own: `callers`, `list_nodes`, `find_node`,
 `snapshot_list`, `snapshot_show`, and `snapshot_diff`. `tscodekg mcp --manifest`
 prints the live list as JSON without opening the graph.
 
+In Claude Code, install the `tscodekg` plugin instead of editing `.mcp.json`.
+It brings the server and the TypeScriptKG skills, and runs the globally
+installed `tscodekg` (`uv tool install tscode-kg`):
+
+```
+/plugin marketplace add Flux-Frontiers/KGRAG
+/plugin install tscodekg@flux-frontiers
+```
+
+Turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get
+each release. Details:
+[docs/INSTALLATION.md](docs/INSTALLATION.md#claude-code-plugin).
+
 See `docs/MCP.md` for setup and `docs/CHEATSHEET.md` for a query cookbook.
-Repo-local Claude Code skills live in `skills/`.
+The `tscodekg` and `tscodekg-thorough-analysis` Claude Code skills live in
+`plugin/skills/`; the other repo-local skills live in `skills/`.
 
 ## Snapshots & git hook
 

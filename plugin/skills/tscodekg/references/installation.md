@@ -14,13 +14,14 @@
 ## Installation
 
 ```bash
-pip install tscode-kg                # full KG stack
+uv tool install tscode-kg            # the tscodekg command, full KG stack
+pip install tscode-kg                # library use only
 poetry add tscode-kg                 # Poetry projects
 ```
 
 Repo: <https://github.com/Flux-Frontiers/tscode_kg>
 
-The `[kg]` extra pulls in `kgmodule-utils[semantic,sqlite-vec]`, `mcp`, and `networkx` — required for build, query, analyze, and the MCP server. The optional `[kgdeps]` extra adds `pycode-kg` and `doc-kg` for cross-KG work. The `[viz]` extra (streamlit, pyvis, plotly) enables `tscodekg viz` and `tscodekg viz-timeline`; the `[viz3d]` extra (pyvista, PyQt5) enables `tscodekg viz3d`.
+The base package pulls in `kgmodule-utils[semantic,sqlite-vec]`, `mcp`, and `networkx` — required for build, query, analyze, and the MCP server. The `[viz]` extra (streamlit, pyvis, plotly) enables `tscodekg viz` and `tscodekg viz-timeline`; the `[viz3d]` extra (pyvista, PyQt5) enables `tscodekg viz3d`.
 
 ---
 
@@ -47,7 +48,7 @@ The `[kg]` extra pulls in `kgmodule-utils[semantic,sqlite-vec]`, `mcp`, and `net
 | `--graph-only` | false | Build SQLite graph only; skip vector index |
 | `--index-only` | false | Build vector index only; graph must already exist |
 
-> There is **no** `build-sqlite` / `build-index` split — `tscodekg build` does both, and the `--graph-only` / `--index-only` flags select a single stage.
+> `tscodekg build` does both stages, and the `--graph-only` / `--index-only` flags select a single stage. The separate `build-sqlite` and `build-index` commands run one stage each (`--wipe` to clear first).
 
 ### `tscodekg query`
 
@@ -114,10 +115,11 @@ Skip the installed hook for a single commit: `TSCODEKG_SKIP_SNAPSHOT=1 git commi
 | `--host` | `127.0.0.1` | streamable-http bind address |
 | `--port` | `8765` | streamable-http port |
 | `--manifest` | off | Print the tool list as JSON and exit, without opening the graph |
+| `--write-plugin DIR` | off | Write the Claude Code plugin's generated files to `DIR` and exit |
 
 ### Script aliases
 
-Every subcommand with an alias: `tscodekg-init`, `tscodekg-build`, `tscodekg-query`, `tscodekg-pack`, `tscodekg-analyze`, `tscodekg-centrality`, `tscodekg-viz`, `tscodekg-viz3d`, `tscodekg-viz-timeline`, `tscodekg-install-hooks`, `tscodekg-download-model`, `tscodekg-mcp` — equivalent to the `tscodekg <subcommand>` form, handy in Makefiles and Poetry scripts.
+Every subcommand with an alias: `tscodekg-init`, `tscodekg-build`, `tscodekg-update`, `tscodekg-build-sqlite`, `tscodekg-build-index`, `tscodekg-query`, `tscodekg-pack`, `tscodekg-analyze`, `tscodekg-centrality`, `tscodekg-viz`, `tscodekg-viz3d`, `tscodekg-viz-timeline`, `tscodekg-install-hooks`, `tscodekg-download-model`, `tscodekg-mcp` — equivalent to the `tscodekg <subcommand>` form, handy in Makefiles and Poetry scripts.
 
 ---
 
@@ -202,7 +204,7 @@ Get the binary path: `poetry env info --path` → `<venv>/bin/tscodekg`, or `whi
 | Narrow, precise lookup | `k=4, hop=0` |
 | Standard exploration | `k=8, hop=1` (default) |
 | Broad context sweep | `k=12, hop=2` |
-| Deep dependency trace | `k=8, hop=2, rels="CALLS,IMPORTS"` |
+| Deep dependency trace | `k=8, hop=2, rels=["CALLS", "IMPORTS"]` |
 
 ### Choosing `rels`
 

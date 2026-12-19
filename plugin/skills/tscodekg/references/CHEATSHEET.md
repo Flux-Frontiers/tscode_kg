@@ -17,7 +17,7 @@ A practical reference for the TypeScriptKG MCP tools, with generic TypeScript/Ja
 | `neighbors(node_id, rels, direction, limit)` | Immediate neighborhood -- a node's edges and far-end nodes | JSON: node, edges, nodes |
 | `list_nodes(module_path, kind)` | Enumerate nodes in a module filtered by kind | JSON: matching nodes |
 | `find_node(name, kind)` | Locate a node when you only know its name | JSON: matching nodes |
-| `find_definition_at(path, line)` | IDE-style "go to definition" for a file:line position | The enclosing definition node |
+| `find_definition_at(file, line)` | IDE-style "go to definition" for a file:line position | The enclosing definition node |
 | `callers(node_id, rel)` | Fan-in lookup — *who calls this function?* | JSON: caller nodes, resolved through `sym:` stubs |
 | `explain(node_id)` | Natural-language understanding — *what does this do?* | Markdown: role, callers, callees, JSDoc |
 | `centrality(top, kinds, group_by)` | SIR PageRank — structural importance ranking | Markdown: ranking table |
@@ -255,8 +255,8 @@ snapshot_diff("abc1234", "def5678") # metrics for both + computed delta
 | `hop` | `1` | Graph expansion hops from each seed |
 | `rels` | all six | Edge types to traverse, as a list (`["CALLS", "IMPORTS"]`); omit for CONTAINS, CALLS, IMPORTS, INHERITS, IMPLEMENTS, EXTENDS |
 | `max_nodes` | `25` / `15` | Cap returned nodes |
-| `min_score` | unset | Filter low-similarity seeds before expansion |
-| `max_per_module` | unset | Cap nodes per module for diversity |
+| `min_score` | `0.0` | Filter low-similarity seeds before expansion |
+| `max_per_module` | `3` | Cap nodes per module for diversity |
 | `rerank_mode` | `hybrid` | `hybrid`, `semantic`, or `legacy` |
 
 ### `pack` only
