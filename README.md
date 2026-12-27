@@ -121,7 +121,14 @@ installed `tscodekg` (`uv tool install tscode-kg`):
 /plugin install tscodekg@flux-frontiers
 ```
 
-Turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get
+The same plugin installs in Codex:
+
+```bash
+codex plugin marketplace add Flux-Frontiers/KGRAG
+codex plugin add tscodekg@flux-frontiers
+```
+
+In Claude Code, turn on auto-update for the `flux-frontiers` marketplace in `/plugin` to get
 each release. Details:
 [docs/INSTALLATION.md](docs/INSTALLATION.md#claude-code-plugin).
 

@@ -256,8 +256,23 @@ It starts the server for the open project and adds the `tscodekg` and
 Under the plugin, tools are named `mcp__plugin_tscodekg_tscodekg__<tool>`
 and the skills `tscodekg:tscodekg` and `tscodekg:tscodekg-thorough-analysis`.
 Remove any `tscodekg` entry from the project's `.mcp.json`, or Claude Code
-starts the server twice. The server starts only in a folder with a built
-graph (`tscodekg build`).
+starts the server twice. In a folder with no graph, the server starts and
+each tool call returns an error until you run `tscodekg build`.
+
+### Codex plugin
+
+The same plugin installs in Codex. Install the tool globally as above, then:
+
+```bash
+codex plugin marketplace add Flux-Frontiers/KGRAG
+codex plugin add tscodekg@flux-frontiers
+```
+
+Remove any `[mcp_servers.tscodekg]` entry from `.codex/config.toml`: it takes
+precedence over the plugin's server. The plugin forwards `TSCODEKG_REPO`,
+`KG_EMBED_DEVICE` and `KGRAG_MODEL_DIR` from your environment.
+
+### Regenerating the plugin
 
 To regenerate the plugin's files after changing a tool, run
 `tscodekg mcp --write-plugin plugin` from the repo root;
