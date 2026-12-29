@@ -49,10 +49,10 @@ class SnapshotManager(_BaseSnapshotManager):
 
     Identical to :class:`kg_utils.snapshots.SnapshotManager` except that
     version auto-detection resolves against the installed ``tscode-kg``
-    package instead of ``kg-utils``.
+    package instead of ``kg-utils``, and the number of saved snapshots does
+    not count as a change to the graph.
 
-    The whole class is one class attribute. It used to be an ``__init__``
-    whose entire body forwarded to ``super()`` to change that one string.
+    The whole class is two class attributes.
 
     :param snapshots_dir: Directory holding snapshot JSON files and manifest.
     :param package_name: Package whose installed version stamps snapshots.
@@ -60,3 +60,7 @@ class SnapshotManager(_BaseSnapshotManager):
     """
 
     package_name = "tscode-kg"
+
+    #: ``GraphStore.stats()`` counts the snapshots on disk, so saving one changes
+    #: it; left in, no two saves would ever look unchanged.
+    metrics_ignore = frozenset({"snapshot_count"})

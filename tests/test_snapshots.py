@@ -244,3 +244,64 @@ class TestRepoVersion:
         assert snap["version"] == "1.24.0"
         assert snap["tool_version"] == tscode_kg.__version__
         assert snap["key"] != "1.24.0"
+
+
+def test_an_unchanged_snapshot_is_reported_not_printed_as_none(
+    tmp_repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """kgmodule-utils returns ``None`` when nothing changed and nothing was saved."""
+    pytest.importorskip("tree_sitter_typescript")
+    from click.testing import CliRunner
+
+    from tscode_kg.cli.main import cli
+    from tscode_kg.kg import TypeScriptKG
+
+    monkeypatch.setattr("kg_utils.snapshots.SnapshotManager.save_snapshot", lambda *_a, **_k: None)
+    kg = TypeScriptKG(repo_root=tmp_repo, db_path=tmp_repo / ".tscodekg" / "graph.sqlite")
+    kg.build_graph(wipe=True)
+    kg.close()
+
+    saved = CliRunner().invoke(cli, ["snapshot", "save", "--repo", str(tmp_repo)])
+    assert saved.exit_code == 0, saved.output
+    assert "nothing saved" in saved.output
+    assert "None" not in saved.output and "OK Snapshot saved" not in saved.output
+
+
+def test_init_says_when_the_last_snapshot_is_current(
+    tmp_repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """``init`` does not claim a snapshot it did not save."""
+    from click.testing import CliRunner
+
+    from tscode_kg.cli.main import cli
+
+    monkeypatch.setattr("kg_utils.semantic._local_model_path", lambda _model: tmp_repo)
+    monkeypatch.setattr("tscode_kg.kg.TypeScriptKG.build", lambda *_a, **_k: "built")
+    monkeypatch.setattr("tscode_kg.cli.cmd_snapshot.capture_snapshot", lambda **_k: None)
+
+    result = CliRunner().invoke(cli, ["init", "--repo", str(tmp_repo), "--skip-hooks"])
+    assert result.exit_code == 0, result.output
+    assert "the last snapshot is current" in result.output
+    assert "snapshot captured" not in result.output
+
+
+def test_a_second_save_of_the_same_graph_adds_no_entry(tmp_repo: Path) -> None:
+    """The snapshot count is in the stats and must not read as a change."""
+    pytest.importorskip("tree_sitter_typescript")
+    from tscode_kg.cli.cmd_snapshot import capture_snapshot
+    from tscode_kg.kg import TypeScriptKG
+
+    kg = TypeScriptKG(repo_root=tmp_repo, db_path=tmp_repo / ".tscodekg" / "graph.sqlite")
+    kg.build_graph(wipe=True)
+    kg.close()
+    for _ in range(2):
+        capture_snapshot(
+            version=None,
+            repo=str(tmp_repo),
+            db=None,
+            snapshots_dir=None,
+            branch="main",
+            tree_hash="a" * 40,
+        )
+    snapshots = SnapshotManager(tmp_repo / ".tscodekg" / "snapshots").load_manifest().snapshots
+    assert len(snapshots) == 1

@@ -216,7 +216,7 @@ def init(
         )
 
         try:
-            capture_snapshot(
+            saved = capture_snapshot(
                 version="",
                 repo=str(repo_root),
                 db=None,
@@ -224,7 +224,10 @@ def init(
                 branch=branch,
                 tree_hash=tree_hash,
             )
-            click.echo("  [4/4]  OK: initial snapshot captured")
+            if saved is None:
+                click.echo("  [4/4]  OK: the last snapshot is current")
+            else:
+                click.echo("  [4/4]  OK: initial snapshot captured")
         except Exception as exc:  # noqa: BLE001
             click.echo(f"  [4/4]  Snapshot skipped: {exc}")
 
