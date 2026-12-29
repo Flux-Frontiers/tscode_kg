@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The lock carries kgmodule-utils 0.41.0.
 - Requires `kgmodule-utils>=0.40.0`, for the generated Codex files.
 
 ### Fixed
