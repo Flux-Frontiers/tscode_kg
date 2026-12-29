@@ -14,7 +14,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The lock carries kgmodule-utils 0.41.0.
 - Requires `kgmodule-utils>=0.40.0`, for the generated Codex files.
+
+### Fixed
+
+- `tscodekg snapshot save` no longer prints `None` as the saved path when nothing
+  changed since the last snapshot. kgmodule-utils 0.41 and later save nothing
+  in that case, and `snapshot save` and `init` now say so.
+- An unchanged graph is recognized as unchanged. The number of saved snapshots
+  was compared too, so every save looked like a change and added an entry.
 
 ## [0.10.0] - 2026-12-19
 
