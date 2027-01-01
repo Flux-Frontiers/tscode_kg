@@ -10,6 +10,8 @@ from pathlib import Path
 
 import click
 
+from tscode_kg.cli.options import require_graph
+
 
 @click.command("framework-nodes")
 @click.option(
@@ -32,6 +34,7 @@ def framework_nodes(db: Path, top: int) -> None:
         detect_framework_nodes,
     )
 
+    require_graph(db)
     # Both metrics must be persisted before detection can combine them.
     ranker = StructuralImportanceRanker(str(db))
     ranker.write_scores(ranker.compute(), metric="sir_pagerank")

@@ -10,6 +10,8 @@ from pathlib import Path
 
 import click
 
+from tscode_kg.cli.options import require_graph
+
 
 @click.command("explain")
 @click.argument("node_id", metavar="NODE_ID")
@@ -36,6 +38,7 @@ def explain(node_id: str, repo: str, db: str | None, out: str | None) -> None:
     from tscode_kg.kg import TypeScriptKG  # pylint: disable=import-outside-toplevel
 
     kg = TypeScriptKG(repo_root=Path(repo).resolve(), db_path=db)
+    require_graph(kg.db_path)
 
     # Fail fast for scripting: distinguish missing-node from rendered output.
     if kg.node(node_id) is None:

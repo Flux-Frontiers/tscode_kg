@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 import streamlit as st
-from kg_utils.store import DEFAULT_RELS, GraphStore
+from kg_utils.store import DEFAULT_RELS, GraphStore, graph_is_built
 from pyvis.network import Network
 
 # ---------------------------------------------------------------------------
@@ -125,13 +125,12 @@ def _load_store(db_path: str) -> GraphStore | None:
     """
     Load and cache a GraphStore from the given SQLite database path.
 
-    Returns ``None`` if the file does not exist.
+    Returns ``None`` if no graph was built there.
 
     :param db_path: Filesystem path to the SQLite database file.
-    :return: A connected ``GraphStore`` instance, or ``None`` if the file is absent.
+    :return: A connected ``GraphStore`` instance, or ``None`` if there is no graph.
     """
-    p = Path(db_path)
-    if not p.exists():
+    if not graph_is_built(db_path):
         return None
     return GraphStore(db_path)
 

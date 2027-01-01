@@ -15,6 +15,8 @@ from pathlib import Path
 
 import click
 
+from tscode_kg.cli.options import require_graph
+
 _VIZ_EXTRA = 'pip install "tscode-kg[viz]"'
 
 
@@ -110,10 +112,7 @@ def viz(db: str, port: str, no_browser: bool) -> None:
 def viz3d(db: str, layout: str, width: int, height: int) -> None:
     """Launch the TypeScriptKG 3-D PyVista knowledge-graph visualizer."""
     db_path = Path(db)
-    if not db_path.exists():
-        raise click.UsageError(
-            f"Database not found: {db_path}\nRun 'tscodekg build' first to index your repository."
-        )
+    require_graph(db_path)
 
     from tscode_kg.viz3d import launch  # noqa: PLC0415
 

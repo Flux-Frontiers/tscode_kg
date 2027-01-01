@@ -9,6 +9,8 @@ from pathlib import Path
 import click
 from rich.console import Console
 
+from tscode_kg.cli.options import require_graph
+
 console = Console()
 
 
@@ -30,6 +32,7 @@ def query(q: str, repo: str, k: int, hop: int, max_nodes: int, rerank: str) -> N
     from tscode_kg.kg import TypeScriptKG  # pylint: disable=import-outside-toplevel
 
     kg = TypeScriptKG(repo_root=Path(repo).resolve())
+    require_graph(kg.db_path)
     result = kg.query(q, k=k, hop=hop, max_nodes=max_nodes, rerank_mode=rerank)
     result.print_summary()
 
@@ -63,6 +66,7 @@ def pack(
     from tscode_kg.kg import TypeScriptKG  # pylint: disable=import-outside-toplevel
 
     kg = TypeScriptKG(repo_root=Path(repo).resolve())
+    require_graph(kg.db_path)
     pack_result = kg.pack(
         q, k=k, hop=hop, max_nodes=max_nodes, max_lines=max_lines, rerank_mode=rerank
     )

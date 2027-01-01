@@ -19,6 +19,8 @@ from pathlib import Path
 
 import click
 
+from tscode_kg.cli.options import require_graph
+
 logger = logging.getLogger(__name__)
 
 _CFF_VERSION_RE = re.compile(r'^version:\s*["\']?([^"\'\s]+)', re.M)
@@ -122,6 +124,7 @@ def save_snapshot(
     Example:
         tscodekg snapshot save 0.1.0 --repo . --subject repo:tscode-kg
     """
+    require_graph(Path(db) if db else Path(repo) / ".tscodekg" / "graph.sqlite")
     capture_snapshot(
         version=version,
         repo=repo,

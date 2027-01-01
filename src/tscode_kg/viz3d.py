@@ -593,13 +593,13 @@ class KGVisualizer(param.Parameterized):
     @param.depends("db_path", watch=True)  # ty: ignore[invalid-argument-type]
     def _load_graph(self) -> None:
         """Reload nodes and edges from the SQLite database."""
-        from kg_utils.store import GraphStore
+        from kg_utils.store import GraphStore, graph_is_built
 
         from tscode_kg.layout3d import LayoutEdge, LayoutNode
 
         db = Path(self.db_path)
-        if not db.exists():
-            self.status = f"Error: database not found: {db}"
+        if not graph_is_built(db):
+            self.status = f"Error: no graph at {db}"
             return
 
         self.status = "Loading graph..."

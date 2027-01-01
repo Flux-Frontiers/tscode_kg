@@ -22,6 +22,8 @@ from pathlib import Path
 import click
 from rich.console import Console
 
+from tscode_kg.cli.options import require_graph
+
 console = Console()
 
 
@@ -82,6 +84,9 @@ def _run(
         db_path=db,
         vectors_path=vectors,
     )
+
+    if index_only:
+        require_graph(kg.db_path)
 
     console.print(f"[bold]TypeScriptKG {'build' if wipe else 'update'}[/bold]")
     console.print(f"  repo    : {repo_path}")
