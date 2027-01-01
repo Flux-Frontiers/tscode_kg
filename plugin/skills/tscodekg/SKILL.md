@@ -322,6 +322,7 @@ If you want snapshot history in git, un-ignore `.tscodekg/snapshots/` — the pr
 |---|---|
 | `ModuleNotFoundError: No module named 'mcp'` | Reinstall the tool: `uv tool install --force tscode-kg` |
 | Session refused: `tscodekg: no graph at ...` | Run `tscodekg build --repo .` first, or point `--repo`/`--db` at the built graph |
+| CLI: `No graph at ...` (also shown for a graph with no nodes) | Run `tscodekg build --repo .` first, or point `--repo`/`--db` at the built graph |
 | MCP server not appearing | With the plugin, check that `tscodekg` is installed as a global tool. Without it, use absolute paths in `.mcp.json`. Restart Claude Code |
 | Empty query results | Rebuild the index: `tscodekg build --repo . --index-only` |
 | Pre-commit hook slow / unwanted for one commit | `TSCODEKG_SKIP_SNAPSHOT=1 git commit ...` |

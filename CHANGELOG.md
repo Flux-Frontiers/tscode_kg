@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `kgmodule-utils>=0.41.0`, for `graph_is_built()`.
+
+### Fixed
+
+- **A folder that was never built, or a graph with no nodes, is refused.**
+  `query`, `pack`, `explain`, `analyze`, `centrality`, `bridges`,
+  `framework-nodes`, `build-index`, `snapshot save` and `viz3d`
+  now stop with `No graph at <path>. Build it first with 'tscodekg build'.`, exit
+  with status 1 and write nothing. Before, `analyze` created an empty graph, and
+  most of the others ended in a traceback or printed an empty result.
+  An interrupted build leaves a graph with no nodes.
+
 ## [0.11.0] - 2026-12-29
 
 ### Added

@@ -9,6 +9,8 @@ from pathlib import Path
 import click
 from rich.console import Console
 
+from tscode_kg.cli.options import require_graph
+
 console = Console()
 
 
@@ -60,6 +62,7 @@ def analyze(
         db_path=db,
         vectors_path=vectors,
     )
+    require_graph(kg.db_path)
     analyzer = TSCodeKGAnalyzer(kg, console=console)
     analyzer.run_analysis(report_path=report_path, persist_centrality=write_centrality)
 

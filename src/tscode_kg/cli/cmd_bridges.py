@@ -10,6 +10,8 @@ from pathlib import Path
 
 import click
 
+from tscode_kg.cli.options import require_graph
+
 
 @click.command("bridges")
 @click.option(
@@ -27,6 +29,7 @@ def bridges(db: Path, top: int, no_imports: bool) -> None:
         compute_bridge_centrality,
     )
 
+    require_graph(db)
     ranked = compute_bridge_centrality(
         kind="module",
         include_imports=not no_imports,

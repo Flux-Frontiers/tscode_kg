@@ -11,6 +11,8 @@ from pathlib import Path
 
 import click
 
+from tscode_kg.cli.options import require_graph
+
 
 @click.command("centrality")
 @click.option(
@@ -51,6 +53,7 @@ def centrality(
         aggregate_module_scores,
     )
 
+    require_graph(db)
     ranker = StructuralImportanceRanker(db)
     records = ranker.compute(kinds=set(kinds) if kinds else None, top=None)
 
